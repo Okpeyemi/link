@@ -1,65 +1,113 @@
 import Image from "next/image";
+import {
+  Globe02Icon,
+  Linkedin01Icon,
+  Github01Icon,
+  SmartPhone01Icon,
+  ArrowRight01Icon,
+} from "hugeicons-react";
+
+const profile = {
+  name: "Maqsoud TAWALIOU",
+  tagline: "Agentic Engineer | Consultant IA",
+  avatar: "/maqsoud.png",
+};
+
+const links = [
+  {
+    id: "portfolio",
+    label: "Portfolio",
+    description: "Découvrez mes projets",
+    href: "https://maqsoud.tech",
+    Icon: Globe02Icon,
+    external: true,
+    download: false,
+  },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    description: "Mon profil professionnel",
+    href: "https://linkedin.com/in/maqsoudtawaliou",
+    Icon: Linkedin01Icon,
+    external: true,
+    download: false,
+  },
+  {
+    id: "github",
+    label: "GitHub",
+    description: "Mon code open source",
+    href: "https://github.com/Okpeyemi",
+    Icon: Github01Icon,
+    external: true,
+    download: false,
+  },
+  {
+    id: "contact",
+    label: "Enregistrer le contact",
+    description: "Ajouter à mes contacts téléphoniques",
+    href: "/contact.vcf",
+    Icon: SmartPhone01Icon,
+    external: false,
+    download: true,
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="min-h-screen flex flex-col items-center justify-center px-4 py-16 bg-background">
+      {/* Profil */}
+      <div className="mb-10 flex flex-col items-center gap-4">
+        <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-white/20">
+          <Image
+            src={profile.avatar}
+            alt={profile.name}
+            width={96}
+            height={96}
+            className="object-cover w-full h-full"
+            priority
+          />
+        </div>
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-foreground tracking-tight">
+            {profile.name}
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-white/50 text-sm mt-1 font-medium">
+            {profile.tagline}
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
+      </div>
+
+      {/* Liens */}
+      <div className="w-full max-w-sm flex flex-col gap-3">
+        {links.map(({ id, label, description, href, Icon, external, download }) => (
           <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            key={id}
+            href={href}
+            target={external ? "_blank" : undefined}
+            rel={external ? "noopener noreferrer" : undefined}
+            download={download || undefined}
+            className="group flex items-center gap-4 rounded-xl px-5 py-4 border border-white/10 bg-white/5 hover:bg-white/10 hover:border-white/20 transition-all duration-200 cursor-pointer"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            <div className="flex-shrink-0 w-10 h-10 rounded-lg flex items-center justify-center bg-white/10 group-hover:bg-white/15 transition-colors">
+              <Icon size={20} color="#ffffff" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-white font-semibold text-sm">{label}</p>
+              <p className="text-white/40 text-xs mt-0.5">{description}</p>
+            </div>
+            <ArrowRight01Icon
+              size={16}
+              color="rgba(255,255,255,0.35)"
+              className="group-hover:translate-x-1 transition-transform duration-200 flex-shrink-0"
             />
-            Deploy Now
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+        ))}
+      </div>
+
+      {/* Footer */}
+      <p className="mt-12 text-white/20 text-xs font-medium tracking-wide text-center">
+        © {new Date().getFullYear()} · {profile.name} · Tous droits réservés.
+      </p>
+    </main>
   );
 }
